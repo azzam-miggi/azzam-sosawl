@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#234c38">
+<title>Hybrid Garden — SOS AWL</title>
+<meta name="description" content="Checklist koleksi tanaman hybrid Story of Seasons: A Wonderful Life.">
+<style>
+:root{--bg:#f7f8f4;--surface:#fff;--ink:#23382e;--muted:#68796e;--dark:#224c38;--green:#386c4b;--line:#e2e8df;--light:#eef3e9;--yellow:#e8c77b;--shadow:0 3px 14px rgba(32,66,43,.05)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+button,input{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d69b35;outline-offset:3px}
+button:disabled{cursor:default}
+a{color:inherit;text-decoration:none}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;background:#183a2a;color:#f2f6ee;padding:30px 18px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px;line-height:1.2}
+.brand-icon{width:43px;height:43px;display:grid;place-items:center;background:#d0e5a3;color:#224c38;font-size:27px;border-radius:14px;flex-shrink:0}
+.brand strong{font-size:19px;letter-spacing:-.5px;display:block;font-weight:780}
+.brand small{display:block;font-size:12px;color:#c2d6c4;margin-top:4px}
+.nav-label{color:#9cb9a4;font-size:12px;font-weight:700;letter-spacing:1.1px;margin:42px 13px 10px}
+nav{display:flex;flex-direction:column;gap:5px}
+.nav-item{border:0;background:transparent;color:#d5e4d8;padding:12px 11px;border-radius:9px;display:flex;text-align:left;align-items:center;gap:10px;font-size:14px;min-height:44px}
+.nav-item:hover,.nav-item.active{background:#31583e;color:white}
+.nav-item.active{box-shadow:inset 3px 0 #c5df99;font-weight:700}
+.nav-icon{font-size:18px;width:24px;text-align:center}
+.nav-count{margin-left:auto;color:#b8d0af;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #385641;padding-top:19px}
+.save-info{font-size:13px;font-weight:600;display:flex;gap:9px;align-items:center;padding:8px 8px 18px;color:#cce2c4}
+.save-dot{width:8px;height:8px;background:#a4d08a;border-radius:50%}
+.side-action{background:transparent;border:0;color:#d8e8dc;display:flex;gap:10px;align-items:center;font-size:14px;min-height:44px;width:100%;padding:6px 9px;border-radius:8px;text-align:left}
+.side-action:hover{background:#31583e}.side-action span{font-size:20px;line-height:1;width:20px}
+.side-action.reset{color:#e4b8a8}
+.sidebar-bottom p{font-size:12px;color:#9db3a3;margin:18px 8px 0}
+main{min-width:0;margin:0 auto;width:100%;max-width:1420px;padding:36px clamp(22px,4vw,60px) 25px}
+.mobile-header{display:none}
+.page-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}
+.eyebrow{font-size:12px;font-weight:780;color:#5e805e;letter-spacing:1.7px;margin-bottom:4px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(31px,4vw,42px);letter-spacing:-1.7px;font-weight:790;line-height:1.15;margin-bottom:8px}
+.page-top p{color:var(--muted)}
+.game-label{color:#456e4e;border:1px solid #cdddc7;background:#edf3e6;font-size:13px;font-weight:700;border-radius:30px;padding:8px 13px;white-space:nowrap}
+.hero{position:relative;overflow:hidden;background:linear-gradient(123deg,#2a543b,#3a6e44);color:white;border-radius:22px;min-height:230px;padding:24px 32px;display:flex;align-items:center;box-shadow:var(--shadow)}
+.hero-content{position:relative;z-index:2;width:65%;max-width:600px}
+.hero-kicker{color:#d6e6c7;font-size:15px;font-weight:650;display:flex;align-items:center;gap:8px}
+.hero-kicker span{color:#dbe9b8}
+.hero-score{display:flex;align-items:baseline;gap:10px;line-height:1.05;margin-top:10px}
+.hero-score strong{font-size:62px;font-weight:800;letter-spacing:-3px;font-variant-numeric:tabular-nums}
+.hero-score>span{font-size:23px;color:#e4eddc;font-weight:620}
+.hero-message{margin:5px 0 20px;font-size:15px;color:#eef5e9}
+.progress-track{height:11px;border-radius:99px;background:#ffffff2b;overflow:hidden}
+#overall-fill{height:100%;width:0%;background:linear-gradient(90deg,#b3de8c,#e2e99d);border-radius:99px;transition:width .3s ease}
+.hero-meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#deebd9;margin-top:8px}
+.hero-meta strong{color:white}
+.hero-art{position:absolute;right:0;top:0;bottom:0;width:35%;overflow:hidden;pointer-events:none}
+.orbit{border:1px solid #ffffff23;border-radius:50%;position:absolute;width:270px;height:270px;right:-12px;top:-14px}
+.o2{width:185px;height:185px;right:32px;top:27px;background:#ffffff08}
+.plant{position:absolute;display:grid;place-items:center;filter:drop-shadow(0 6px 8px #183a2a72)}
+.plant-one{font-size:82px;right:40px;top:45px;transform:rotate(-12deg)}
+.plant-two{font-size:47px;right:148px;top:30px;transform:rotate(-14deg)}
+.plant-three{font-size:56px;right:110px;top:125px;transform:rotate(12deg)}
+.plant-four{font-size:44px;right:14px;top:150px}
+.plant-five{font-size:36px;right:175px;top:100px;transform:rotate(-40deg)}
+.spark{position:absolute;color:#e9e8a2;font-size:22px}.spark-one{top:15px;right:25px}.spark-two{bottom:15px;right:198px}
+.category-section{margin-top:30px}
+.section-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+h2{font-size:21px;letter-spacing:-.5px;font-weight:760}
+.text-button{background:transparent;color:#376745;font-size:14px;font-weight:700;padding:8px 0;border:0;white-space:nowrap}
+.text-button:hover{text-decoration:underline}
+.categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.category-card{min-width:0;border:1px solid var(--line);background:white;padding:14px 11px;border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s;color:var(--ink)}
+.category-card:hover{transform:translateY(-2px);border-color:#9fb69f}
+.category-card.active{border:2px solid #4d8359;padding:13px 10px;background:#f5faf0}
+.cat-icon{display:grid;place-items:center;font-size:23px;background:var(--cat-tint);border-radius:11px;width:41px;height:41px}
+.cat-title{font-size:14px;font-weight:750;line-height:1.2;overflow-wrap:anywhere}
+.cat-stats{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
+.cat-stats strong{color:var(--cat-color)}
+.mini-progress{width:100%;height:5px;border-radius:10px;background:#edf0ea;margin-top:5px;overflow:hidden}
+.mini-progress span{display:block;height:100%;background:var(--cat-color);border-radius:10px}
+.list-section{margin-top:32px;scroll-margin-top:20px}
+.list-head{margin-bottom:13px}.list-head p{font-size:14px;color:var(--muted)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.search{display:flex;gap:8px;align-items:center;flex:1;min-width:200px;max-width:420px;border:1px solid #dce3d8;background:white;border-radius:11px;padding:0 13px;height:46px}
+.search span{font-size:26px;color:#78917a;line-height:1}
+.search input{border:0;outline:none!important;background:none;min-width:0;width:100%;height:100%;font-size:15px;color:var(--ink)}
+.search:focus-within{border-color:#648e68;box-shadow:0 0 0 3px #c8dec4}
+.status-filters{display:flex;gap:3px;border-radius:11px;background:#e8ede4;padding:4px;white-space:nowrap}
+.status-filters button{border:0;color:#627265;background:none;font-size:13px;font-weight:700;border-radius:8px;padding:8px 12px;min-height:36px}
+.status-filters button.active{background:white;box-shadow:0 1px 4px #ced8cb;color:#345d3e}
+.group{margin:0 0 26px}
+.group-header{display:flex;gap:8px;align-items:center;padding:0 1px;margin-bottom:12px}
+.group-header h3{font-size:15px;font-weight:750;color:#465d4b}
+.group-header span{font-size:13px;color:var(--muted);margin-left:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;align-items:start}
+.item{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow:hidden;min-width:0;transition:border-color .15s,background .15s}
+.item.done{background:#f8fcf4;border-color:#afc9aa}
+.item-head{display:flex;gap:12px;align-items:center;padding:14px 14px 12px}
+.item-icon{width:46px;height:46px;display:grid;place-items:center;background:var(--cat-tint);border-radius:13px;font-size:27px;flex-shrink:0}
+.item-icon.blue-emoji{filter:hue-rotate(150deg)}
+.item-name{min-width:0;flex:1}
+.item-name h3{font-size:16px;font-weight:760;letter-spacing:-.2px;overflow-wrap:anywhere}
+.item-name p{font-size:12px;color:var(--muted);margin-top:1px}
+.check-control{border:1.5px solid #b8c7b6;width:33px;height:33px;display:grid;place-items:center;border-radius:10px;background:#fff;color:transparent;flex-shrink:0;font-size:20px;font-weight:800;position:relative}
+.check-control::after{content:"";position:absolute;inset:-6px}
+.check-control[aria-pressed="true"]{color:white;background:#48804c;border-color:#48804c}
+.recipe-area{padding:0 14px 14px}
+.recipe-label{font-size:12px;font-weight:700;color:#748374;margin-bottom:5px}
+.recipe{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;color:#2f4334}
+.ingredient{display:inline-flex;align-items:center;gap:4px;min-height:29px;padding:4px 8px;border-radius:7px;background:#f0f3ed;border:1px solid #e7ebe3;font-weight:600;overflow-wrap:anywhere}
+.ingredient>span{font-size:15px}
+.plus{font-weight:800;color:#96a291}
+.alternative{margin-top:9px;display:flex;align-items:flex-start;gap:7px}
+.alternative .recipe{flex:1}
+.alt-index{min-width:17px;color:#728170;font-size:12px;padding-top:5px}
+.alt-button{border:0;background:none;font-size:13px;font-weight:700;color:#50794e;padding:9px 0 0;display:flex;gap:6px;align-items:center;text-align:left}
+.alt-button:hover{text-decoration:underline}
+.note{padding:9px 10px;background:#fff5dd;color:#775924;border-radius:8px;font-size:13px;margin-top:10px}
+.empty{background:white;border:1px dashed #b9c8b7;border-radius:16px;padding:40px;text-align:center;color:var(--muted)}
+.empty div{font-size:36px}
+.empty h3{color:var(--ink);margin:7px 0}
+.empty button{margin-top:16px}
+footer{text-align:center;color:#7b887b;font-size:12px;padding:12px 0 0}
+.primary,.secondary{border:0;padding:10px 16px;border-radius:9px;font-weight:700;font-size:14px;min-height:42px}
+.primary{background:#3a7048;color:white}
+.secondary{background:#e9eee5;color:#425b44}
+dialog{max-width:min(400px,calc(100% - 30px));border:0;border-radius:18px;padding:24px;box-shadow:0 12px 45px #0004;color:var(--ink)}
+dialog::backdrop{background:#142c20aa}
+dialog p{color:var(--muted);margin:10px 0 20px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px}
+#toast{position:fixed;z-index:100;bottom:20px;left:50%;transform:translateX(-50%);background:#1e4430;color:white;border-radius:11px;padding:10px 18px;box-shadow:0 6px 20px #0002;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px)}
+#toast.show{opacity:1}
+@media(max-width:1150px){.app{grid-template-columns:220px minmax(0,1fr)}.toolbar{flex-wrap:wrap}.search{max-width:100%}.status-filters{flex:0 0 auto}.categories{gap:8px}}
+@media(max-width:900px){.app{display:block}.sidebar{display:none}main{padding:20px 22px 30px}.mobile-header{display:flex;align-items:center;justify-content:space-between;position:relative;margin-bottom:25px}.mobile-header .brand small{color:#65836b}.mobile-header .brand strong{color:#224c38}.menu-button{border:1px solid #dce5d8;border-radius:12px;width:43px;height:43px;background:white;color:#315b3e;font-size:22px}.mobile-actions{position:absolute;right:0;top:52px;z-index:9;background:white;border:1px solid var(--line);box-shadow:0 8px 25px #173b2622;border-radius:12px;padding:5px;width:215px}.mobile-actions button{width:100%;text-align:left;background:white;border:0;border-radius:6px;padding:12px;font-size:14px;color:#315b3e}.mobile-actions button:hover{background:#edf3e9}.hero{min-height:200px}}
+@media(max-width:560px){main{padding:15px 15px 24px}.mobile-header{margin-bottom:22px}.page-top{margin-bottom:18px}.page-top p{font-size:14px}.game-label{display:none}.hero{padding:21px 19px;min-height:auto;border-radius:18px}.hero-content{width:100%;max-width:none}.hero-kicker{font-size:13px}.hero-score strong{font-size:51px}.hero-score>span{font-size:20px}.hero-message{font-size:14px;margin-bottom:16px;max-width:75%}.hero-art{opacity:.5;width:44%;right:-20px;top:-18px;bottom:15px}.orbit{width:200px;height:200px;right:-33px;top:2px}.o2{width:120px;height:120px;right:14px;top:24px}.plant-one{font-size:48px;right:46px;top:35px}.plant-two{font-size:30px;right:84px;top:15px}.plant-three{font-size:37px;right:30px;top:92px}.plant-four{font-size:27px;right:8px;top:108px}.plant-five{display:none}.spark-two{display:none}.categories{display:flex;overflow-x:auto;scrollbar-width:thin;padding:2px 1px 8px;gap:9px;scroll-snap-type:x proximity}.category-card{min-width:128px;flex:0 0 128px;padding:12px;scroll-snap-align:start}.category-card.active{padding:11px}.category-section{margin-top:24px}.list-section{margin-top:23px}.list-head{align-items:flex-start}.list-head p{font-size:13px}.list-head .text-button{font-size:12px}.toolbar{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-bottom:17px}.search{min-width:0}.status-filters{display:grid;grid-template-columns:1fr 1fr 1fr}.status-filters button{padding:9px 5px;font-size:13px}.cards{grid-template-columns:1fr;gap:10px}.item-head{padding:13px}.recipe-area{padding:0 13px 13px}.check-control{width:35px;height:35px}.section-top h2{font-size:18px}.text-button{font-size:13px}.hero-meta{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="#" aria-label="Hybrid Garden, beranda"><span class="brand-icon">✦</span><span><strong>Hybrid Garden</strong><small>SOS: A Wonderful Life</small></span></a>
+  <div class="nav-label">KOLEKSI</div>
+  <nav id="nav" aria-label="Kategori hybrid"></nav>
+  <div class="sidebar-bottom">
+    <div class="save-info"><span class="save-dot"></span><span id="save-status">Tersimpan di perangkat</span></div>
+    <button id="backup" class="side-action"><span>↗</span> Cadangkan progres</button>
+    <button id="restore" class="side-action"><span>↙</span> Pulihkan cadangan</button>
+    <button id="reset" class="side-action reset"><span>↻</span> Reset checklist</button>
+    <p>Pendamping koleksi tidak resmi.<br>Data resep dari gambar referensi.</p>
+  </div>
+</aside>
+<main>
+  <header class="mobile-header">
+    <a class="brand" href="#"><span class="brand-icon">✦</span><span><strong>Hybrid Garden</strong><small>SOS: A Wonderful Life</small></span></a>
+    <button id="mobile-menu" class="menu-button" aria-label="Pengaturan data" aria-expanded="false">☰</button>
+    <div id="mobile-actions" class="mobile-actions" hidden>
+      <button data-action="backup">Cadangkan progres</button><button data-action="restore">Pulihkan cadangan</button><button data-action="reset">Reset checklist</button>
+    </div>
+  </header>
+  <div class="page-top"><div><div class="eyebrow">JURNAL KEBUN</div><h1>Koleksi hybrid</h1><p>Temukan resep dan centang setiap hybrid yang berhasil dibuat.</p></div><span class="game-label">🌿 SOS AWL</span></div>
+  <section class="hero" aria-label="Progres koleksi">
+    <div class="hero-content">
+      <div class="hero-kicker"><span>✦</span> Progres keseluruhan</div>
+      <div class="hero-score"><strong id="done-count">0</strong><span>/ <span id="total-count">98</span> jenis</span></div>
+      <div class="hero-message" id="hero-message">Mulai perjalanan hybrid-mu!</div>
+      <div class="progress-track" role="progressbar" id="overall-bar" aria-label="Progres keseluruhan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="overall-fill"></div></div>
+      <div class="hero-meta"><span id="remaining">98 belum dibuat</span><strong id="percent">0% selesai</strong></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit o1"></div><div class="orbit o2"></div>
+      <div class="plant plant-one">🌱</div><div class="plant plant-two">🍓</div><div class="plant plant-three">🍐</div><div class="plant plant-four">🫐</div><div class="plant plant-five">🌿</div>
+      <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+    </div>
+  </section>
+  <section class="category-section" aria-label="Progres per kategori">
+    <div class="section-top"><h2>Jelajahi kategori</h2><button id="all-category" class="text-button">Semua koleksi</button></div>
+    <div id="categories" class="categories"></div>
+  </section>
+  <section class="list-section" id="collection">
+    <div class="section-top list-head"><div><h2 id="list-title">Semua hybrid</h2><p id="result-count" role="status">98 jenis tersedia</p></div><button class="text-button" id="expand-all">Buka semua resep</button></div>
+    <div class="toolbar">
+      <label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Cari nama atau bahan..." autocomplete="off" aria-label="Cari nama hybrid atau bahan"></label>
+      <div class="status-filters" role="group" aria-label="Filter status"><button data-status="all" class="active" aria-pressed="true">Semua</button><button data-status="todo" aria-pressed="false">Belum dibuat</button><button data-status="done" aria-pressed="false">Sudah dibuat</button></div>
+    </div>
+    <div id="list"></div>
+    <div id="empty" class="empty" hidden><div>🌿</div><h3>Tidak ada hasil</h3><p>Coba kata kunci atau filter yang berbeda.</p><button id="clear-filter" class="primary">Hapus filter</button></div>
+  </section>
+  <footer>Checklist pribadi · Nama tanaman mengikuti referensi · Crop 10 tidak ada di game dan tidak dihitung.</footer>
+</main>
+</div>
+<input type="file" id="import-file" accept="application/json,.json" hidden>
+<dialog id="confirm-dialog"><form method="dialog"><h2 id="dialog-title">Reset checklist?</h2><p id="dialog-text">Semua tanda centang akan dihapus dari perangkat ini.</p><div class="dialog-actions"><button value="cancel" class="secondary">Batal</button><button value="ok" class="primary">Lanjutkan</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const categories = [
+  {id:'crop',label:'Hybrid Crops',short:'Tanaman',icon:'🌱',desc:'Tanaman hybrid generasi 2',color:'#507a45',tint:'#e9f1dd'},
+  {id:'tree',label:'Hybrid Trees',short:'Pohon',icon:'🌳',desc:'Pohon buah hybrid generasi 2',color:'#b77935',tint:'#faecd8'},
+  {id:'rareCrop',label:'Rare Crops',short:'Tanaman langka',icon:'🌾',desc:'Tanaman langka generasi 3',color:'#917040',tint:'#f8efd7'},
+  {id:'rareTree',label:'Rare Trees',short:'Pohon langka',icon:'🍐',desc:'Pohon langka generasi 3',color:'#8666a7',tint:'#eee6f5'},
+  {id:'blue',label:'Blue Hybrids',short:'Hybrid biru',icon:'🫐',desc:'Hybrid dengan Trick Blue Flower',color:'#3982a0',tint:'#e2f1f6'}
+];
+const data=[];
+function add(cat,name,icon,recipes,note=''){data.push({id:cat+'-'+name.toLowerCase().replace(/\s+/g,'-'),cat,name,icon,recipes:recipes.split(';').map(s=>s.split('+').map(x=>x.trim())),note});}
+const cropData=`Greetoma|🍅|Tomato+Watermelon
+Berrytoma|🍅|Tomato+Strawberry
+Melotoma|🍅|Tomato+Melon
+Strawmelo|🍉|Watermelon+Strawberry
+Melomelo|🍉|Watermelon+Melon
+Berrymelos|🍓|Strawberry+Melon
+Poturnip|🧅|Turnip+Potato
+Caroturn|🧅|Turnip+Carrot
+Sweeturn|🧅|Turnip+Sweet Potato
+Pocaro|🥔|Potato+Carrot
+Pototo|🍠|Potato+Sweet Potato
+Swarrot|🥕|Carrot+Sweet Potato
+Turnmato|🍅|Tomato+Turnip
+Pomato|🍅|Tomato+Potato
+Tocarro|🥕|Tomato+Carrot
+Sweetoma|🍅|Tomato+Sweet Potato
+Waturnip|🧅|Watermelon+Turnip
+Watato|🍉|Watermelon+Potato
+Carromel|🥕|Watermelon+Carrot
+Melosweet|🍉|Watermelon+Sweet Potato
+Turnberry|🍓|Strawberry+Turnip
+Poberrytos|🍓|Strawberry+Potato
+Carberry|🥕|Strawberry+Carrot
+Strawsweet|🍓|Strawberry+Sweet Potato
+Turmelon|🧅|Melon+Turnip
+Potamelo|🥔|Melon+Potato
+Camelo|🥕|Melon+Carrot
+Sweetmel|🍈|Melon+Sweet Potato`;
+cropData.split('\n').forEach(l=>add('crop',...l.split('|')));
+const treeData=`Porange|🍑|Peach+Orange
+Greach|🍑|Peach+Grape
+Panana|🍑|Peach+Banana
+Papple|🍑|Peach+Apple
+Grorange|🍊|Orange+Grape
+Banorange|🍊|Orange+Banana
+Orapple|🍎|Orange+Apple
+Granana|🍇|Grape+Banana
+Grapple|🍇|Grape+Apple
+Banapple|🍌|Banana+Apple`;
+treeData.split('\n').forEach(l=>add('tree',...l.split('|')));
+const rareCrops=`1|🍐|Strawmelo+Melomelo;Strawmelo+Waturnip;Strawmelo+Carromel;Melomelo+Waturnip;Melomelo+Carromel;Waturnip+Carromel
+2|🎃|Greetoma+Berrymelos;Berrytoma+Melomelo;Melotoma+Strawmelo
+3|🥜|Greetoma+Berrytoma;Greetoma+Melotoma;Greetoma+Turnmato;Greetoma+Tocarro;Berrytoma+Melotoma;Berrytoma+Turnmato;Berrytoma+Tocarro;Melotoma+Turnmato;Melotoma+Tocarro;Turnmato+Tocarro
+4|🍆|Greetoma+Melomelo;Greetoma+Pomato;Greetoma+Watato;Greetoma+Melosweet;Greetoma+Potamelo;Melotoma+Pomato;Melotoma+Watato;Melotoma+Potamelo;Melomelo+Pomato;Melomelo+Watato;Melomelo+Melosweet;Melomelo+Potamelo;Watato+Melosweet
+5|🌽|Turmelon+Camelo
+6|🌿|Caroturn+Swarrot;Caroturn+Tocarro;Caroturn+Carromel;Caroturn+Carberry;Caroturn+Camelo;Pocaro+Swarrot;Pocaro+Tocarro;Pocaro+Carromel;Pocaro+Carberry;Pocaro+Camelo
+7|🥑|Berrytoma+Pocaro;Sweeturn+Pototo;Sweeturn+Swarrot;Pomato+Carromel
+8|🌿|Swarrot+Tocarro;Swarrot+Carromel;Swarrot+Carberry;Swarrot+Camelo;Tocarro+Carromel;Tocarro+Carberry;Tocarro+Camelo
+9|🥔|Pocaro+Pototo;Pocaro+Pomato;Pocaro+Watato;Pocaro+Poberrytos;Pocaro+Potamelo;Pototo+Pomato;Pototo+Watato;Pototo+Poberrytos;Pototo+Potamelo;Pomato+Watato;Pomato+Potamelo;Watato+Poberrytos;Watato+Potamelo;Poberrytos+Potamelo
+11|🍇|Greetoma+Strawmelo;Strawmelo+Caroturn;Berrymelos+Turnberry;Pocaro+Sweetoma
+12|🧅|Caroturn+Waturnip;Pototo+Swarrot;Turnberry+Turmelon
+13|🍄|Berrymelos+Caroturn;Swarrot+Turmelon;Turnberry+Camelo;Carberry+Turmelon
+14|🌶️|Pomato+Camelo;Carromel+Carberry;Carromel+Camelo;Carberry+Camelo
+15|🧄|Greetoma+Sweetmel;Poturnip+Swarrot;Caroturn+Pototo;Sweeturn+Pocaro
+16|🟣|Poturnip+Pomato;Caroturn+Pocaro;Tocarro+Watato;Potamelo+Sweetmel
+17|🥔|Sweetoma+Melosweet;Sweetoma+Strawsweet;Sweetoma+Sweetmel;Melosweet+Strawsweet;Melosweet+Sweetmel;Strawsweet+Sweetmel
+18|🌿|Caroturn+Sweeturn
+19|🔴|Berrytoma+Turmelon;Berrytoma+Camelo;Melotoma+Turnberry;Melotoma+Carberry;Berrymelos+Turnmato;Berrymelos+Tocarro
+20|🔵|Strawmelo+Turmelon;Strawmelo+Camelo;Melomelo+Turnberry;Melomelo+Carberry;Berrymelos+Waturnip;Berrymelos+Carromel
+21|🟡|Strawmelo+Poberrytos;Melomelo+Swarrot;Berrymelos+Carberry;Caroturn+Turmelon
+22|🟣|Melomelo+Poturnip;Berrymelos+Turmelon;Berrymelos+Camelo;Turnmato+Poberrytos
+23|🌿|Melotoma+Pototo;Poturnip+Caroturn;Poturnip+Sweeturn;Sweeturn+Turnmato
+24|🫚|Melotoma+Sweeturn;Melomelo+Sweeturn;Turnmato+Sweetmel;Sweetoma+Turmelon;Waturnip+Sweetmel;Melosweet+Turmelon|🌙 Gabungkan pukul 18.00–05.59 (waktu game).
+25|🫚|Melotoma+Sweeturn;Melomelo+Sweeturn;Turnmato+Sweetmel;Sweetoma+Turmelon;Waturnip+Sweetmel;Melosweet+Turmelon|☀️ Gabungkan pukul 06.00–17.59 (waktu game).
+26|🍃|Greetoma+Sweeturn;Berrytoma+Caroturn;Pomato+Carberry
+27|🫐|Strawmelo+Pocaro;Swarrot+Pomato;Tocarro+Potamelo
+28|🍬|Berrymelos+Poturnip;Poturnip+Poberrytos;Carromel+Sweetmel
+29|⭐|Melomelo+Tocarro;Sweeturn+Sweetoma;Potamelo+Camelo
+30|🍩|Pototo+Turmelon;Pototo+Sweetmel;Carberry+Strawsweet
+31|☕|Sweeturn+Carromel;Swarrot+Turnmato;Melosweet+Carberry
+32|🫖|Greetoma+Sweetoma;Turnmato+Melosweet|Catatan: resep tengah pada gambar memiliki ikon Berrytoma tetapi label Sweetoma; gunakan dua resep lain yang tercantum untuk menghindari konflik dengan Crop 17.
+33|🍈|Melotoma+Waturnip;Poturnip+Watato;Turnberry+Potamelo
+34|🏺|Melotoma+Berrymelos;Poturnip+Melosweet;Poberrytos+Turmelon
+35|⚽|Pocaro+Strawsweet;Tocarro+Turnberry;Waturnip+Turnberry
+36|🎃|Melomelo+Strawsweet;Swarrot+Turnberry;Sweetoma+Camelo
+37|🍉|Berrymelos+Potamelo;Sweetoma+Waturnip;Strawsweet+Potamelo
+38|🎃|Watato+Turmelon
+39|🌿|Camelo+Sweetmel`;
+rareCrops.split('\n').forEach(l=>{const [n,icon,r,note]=l.split('|');add('rareCrop','Crop '+n,icon,r,note)});
+const rareTrees=`1|🟤|Greach+Papple;Greach+Grapple;Papple+Grapple
+2|🥝|Porange+Granana;Greach+Banorange;Panana+Grorange
+3|🍊|Banorange+Orapple;Banorange+Banapple;Orapple+Banapple
+4|🍍|Porange+Panana;Porange+Banorange;Panana+Banorange
+5|🥥|Porange+Banapple;Panana+Orapple;Papple+Banorange
+6|🌰|Grorange+Banapple;Banorange+Grapple;Orapple+Granana
+7|⭐|Greach+Banapple;Panana+Grapple;Papple+Granana
+8|🍏|Greach+Grorange;Greach+Granana;Grorange+Granana
+9|🍑|Porange+Grapple;Greach+Orapple;Papple+Grorange`;
+rareTrees.split('\n').forEach(l=>{const [n,icon,r]=l.split('|');add('rareTree','Tree '+n,icon,r)});
+const blues=`Bluemato|🍅|Tomato
+Waterblue|🍉|Watermelon
+Strawbluey|🍓|Strawberry
+Meloblue|🍈|Melon
+Turnblue|🧅|Turnip
+Bluetato|🥔|Potato
+Carroblue|🥕|Carrot
+Sweeblue|🍠|Sweet Potato
+Peablu|🍑|Peach
+Blorange|🍊|Orange
+Grablu|🍇|Grape
+Bluenana|🍌|Banana
+Ablu|🍎|Apple`;
+blues.split('\n').forEach(l=>{const [n,icon,base]=l.split('|');add('blue',n,icon,base+'+Trick Blue Flower')});
+
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const key='hybrid-garden-progress-v1';
+const validIds=new Set(data.map(d=>d.id));
+const map=new Map(data.map(d=>[d.id,d]));
+let done=new Set(),cat='all',status='all',query='',expanded=new Set(),toastTimer,storageOK=true,dialogAction=null;
+const categoryMap=Object.fromEntries(categories.map(c=>[c.id,c]));
+const icons={'Tomato':'🍅','Watermelon':'🍉','Strawberry':'🍓','Melon':'🍈','Turnip':'🧅','Potato':'🥔','Carrot':'🥕','Sweet Potato':'🍠','Peach':'🍑','Orange':'🍊','Grape':'🍇','Banana':'🍌','Apple':'🍎','Trick Blue Flower':'🌼',...Object.fromEntries(data.map(d=>[d.name,d.icon]))};
+function readStored(){try{let raw=localStorage.getItem(key);if(raw){let arr=JSON.parse(raw);if(Array.isArray(arr))done=new Set(arr.filter(id=>validIds.has(id)));}}catch(e){storageOK=false;}}
+function save(){try{localStorage.setItem(key,JSON.stringify([...done]));storageOK=true;}catch(e){storageOK=false;}updateStorage();return storageOK}
+function updateStorage(){ $('save-status').textContent=storageOK?'Tersimpan di perangkat':'Penyimpanan tidak tersedia';document.querySelector('.save-dot').style.background=storageOK?'#a4d08a':'#e3aa71'}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function count(c){return data.filter(d=>(c==='all'||d.cat===c)&&done.has(d.id)).length}
+function total(c){return data.filter(d=>c==='all'||d.cat===c).length}
+function pct(a,b){return b?Math.round(100*a/b):0}
+function renderProgress(){
+ const n=done.size,p=pct(n,data.length);
+ $('done-count').textContent=n;$('total-count').textContent=data.length;$('percent').textContent=p+'% selesai';$('remaining').textContent=(data.length-n)+' belum dibuat';
+ $('overall-fill').style.width=p+'%';$('overall-bar').setAttribute('aria-valuenow',p);
+ $('hero-message').textContent=n===data.length?'Hebat! Semua hybrid telah kamu koleksi.':n===0?'Mulai perjalanan hybrid-mu!':n/data.length>=.5?'Lebih dari separuh koleksi tercapai!':'Teruskan, satu hybrid setiap langkah!';
+ $('nav').innerHTML=[{id:'all',icon:'▦',label:'Semua koleksi'},...categories].map(c=>`<button class="nav-item ${cat===c.id?'active':''}" data-cat="${c.id}" aria-pressed="${cat===c.id}"><span class="nav-icon">${c.icon}</span><span>${c.label}</span><span class="nav-count">${count(c.id)}/${total(c.id)}</span></button>`).join('');
+ $('categories').innerHTML=categories.map(c=>`<button class="category-card ${cat===c.id?'active':''}" data-cat="${c.id}" aria-pressed="${cat===c.id}" style="--cat-color:${c.color};--cat-tint:${c.tint}"><span class="cat-icon">${c.icon}</span><span class="cat-title">${c.label}</span><span class="cat-stats"><strong>${count(c.id)}</strong> /${total(c.id)} dibuat</span><span class="mini-progress"><span style="width:${pct(count(c.id),total(c.id))}%"></span></span></button>`).join('');
+}
+function setCat(id){cat=id;expanded=new Set();renderProgress();renderList();$('collection').scrollIntoView({behavior:'smooth',block:'start'})}
+function matches(d){let words=query.toLowerCase().trim().split(/\s+/).filter(Boolean);let hay=(d.name+' '+categoryMap[d.cat].label+' '+d.recipes.flat().join(' ')).toLowerCase();return (cat==='all'||d.cat===cat)&&(status==='all'||(status==='done')===done.has(d.id))&&words.every(w=>hay.includes(w))}
+function filtered(){return data.filter(matches)}
+function recipeHTML(r){return '<div class="recipe">'+r.map((name,i)=>(i?'<span class="plus">+</span>':'')+`<span class="ingredient"><span aria-hidden="true">${icons[name]||'🌱'}</span>${name}</span>`).join('')+'</div>'}
+function itemHTML(d){
+ let c=categoryMap[d.cat],checked=done.has(d.id),open=expanded.has(d.id);
+ let recipes=d.recipes.slice();
+ // Prefer a matching ingredient's recipe when searching.
+ if(query.trim()&&recipes.length>1){let words=query.toLowerCase().trim().split(/\s+/);let idx=recipes.findIndex(r=>words.every(w=>r.join(' ').toLowerCase().includes(w)));if(idx>0)recipes.unshift(recipes.splice(idx,1)[0])}
+ return `<article class="item ${checked?'done':''}" data-id="${d.id}" style="--cat-tint:${c.tint}"><div class="item-head"><div class="item-icon ${d.cat==='blue'?'blue-emoji':''}" aria-hidden="true">${d.icon}</div><div class="item-name"><h3>${d.name}</h3><p>${checked?'✓ Sudah dibuat':'Belum dibuat'}</p></div><button class="check-control" data-check="${d.id}" aria-label="${checked?'Batalkan tanda':'Tandai sudah dibuat'} ${d.name}" aria-pressed="${checked}" title="${checked?'Batalkan tanda':'Tandai sudah dibuat'}">✓</button></div><div class="recipe-area"><div class="recipe-label">Kombinasi bahan</div>${recipeHTML(recipes[0])}${recipes.length>1?`<button class="alt-button" data-expand="${d.id}" aria-expanded="${open}" aria-controls="recipes-${d.id}">${open?'▾ Sembunyikan alternatif':'▸ '+(recipes.length-1)+' resep alternatif'}</button><div id="recipes-${d.id}" ${open?'':'hidden'}>${recipes.slice(1).map((r,i)=>`<div class="alternative"><span class="alt-index">${i+2}.</span>${recipeHTML(r)}</div>`).join('')}</div>`:''}${d.note?`<div class="note">${d.note}</div>`:''}</div></article>`;
+}
+function renderList(){
+ const shown=filtered(), groups=categories.filter(c=>shown.some(d=>d.cat===c.id));
+ $('list-title').textContent=cat==='all'?'Semua hybrid':categoryMap[cat].label;
+ $('result-count').textContent=shown.length+' jenis ditampilkan · '+shown.filter(d=>done.has(d.id)).length+' sudah dibuat';
+ $('empty').hidden=shown.length>0;
+ $('list').innerHTML=groups.map(c=>`<section class="group"><div class="group-header"><h3>${c.icon} ${c.label}</h3><span>${count(c.id)} / ${total(c.id)} dibuat</span></div><div class="cards">${shown.filter(d=>d.cat===c.id).map(itemHTML).join('')}</div></section>`).join('');
+ let multi=shown.filter(d=>d.recipes.length>1);
+ $('expand-all').hidden=!multi.length;
+ $('expand-all').textContent=multi.length&&multi.every(d=>expanded.has(d.id))?'Tutup semua resep':'Buka semua resep';
+ document.querySelectorAll('[data-status]').forEach(b=>{let a=b.dataset.status===status;b.classList.toggle('active',a);b.setAttribute('aria-pressed',a)});
+}
+function render(){renderProgress();renderList()}
+function toggle(id){if(!validIds.has(id))return;let checked=!done.has(id);if(checked)done.add(id);else done.delete(id);const saved=save();render();document.querySelector('[data-check="'+id+'"]')?.focus({preventScroll:true});toast(saved?(checked?'✓ '+map.get(id).name+' dicatat!':'Tanda '+map.get(id).name+' dibatalkan'):'Perubahan hanya tersimpan sementara.')}
+function expand(id){if(expanded.has(id))expanded.delete(id);else expanded.add(id);renderList();document.querySelector('[data-expand="'+id+'"]')?.focus({preventScroll:true})}
+function clearFilter(){cat='all';status='all';query='';$('search').value='';expanded.clear();render()}
+function exportFile(){let blob=new Blob([JSON.stringify({app:'Hybrid Garden',version:1,completed:[...done]},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='hybrid-garden-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Cadangan disiapkan untuk diunduh.')}
+function confirmAction(title,message,fn){dialogAction=fn;$('dialog-title').textContent=title;$('dialog-text').textContent=message;$('confirm-dialog').showModal()}
+function actions(type){$('mobile-actions').hidden=true;$('mobile-menu').setAttribute('aria-expanded','false');if(type==='backup')exportFile();if(type==='restore')$('import-file').click();if(type==='reset')confirmAction('Reset checklist?','Semua tanda centang akan dihapus dari perangkat ini. Cadangkan progres jika ingin menyimpannya.',()=>{done.clear();save();render();toast('Checklist telah direset.')})}
+$('confirm-dialog').addEventListener('close',()=>{if($('confirm-dialog').returnValue==='ok'&&dialogAction)dialogAction();dialogAction=null});
+$('import-file').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const obj=JSON.parse(await file.text());if(obj.app!=='Hybrid Garden'||obj.version!==1||!Array.isArray(obj.completed)||!obj.completed.every(id=>typeof id==='string'&&validIds.has(id)))throw Error();const imported=new Set(obj.completed);confirmAction('Pulihkan progres?','Cadangan berisi '+imported.size+' hybrid. Progres saat ini akan digantikan.',()=>{done=imported;save();render();toast('Progres berhasil dipulihkan.')})}catch(e){toast('File tidak valid. Pilih cadangan Hybrid Garden.')}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return; if(b.dataset.cat)setCat(b.dataset.cat);if(b.dataset.status){status=b.dataset.status;renderList()}if(b.dataset.check)toggle(b.dataset.check);if(b.dataset.expand)expand(b.dataset.expand);if(b.dataset.action)actions(b.dataset.action)});
+$('search').addEventListener('input',e=>{query=e.target.value;renderList()});
+$('all-category').addEventListener('click',()=>setCat('all'));
+$('clear-filter').addEventListener('click',clearFilter);
+$('expand-all').addEventListener('click',()=>{let multi=filtered().filter(d=>d.recipes.length>1),all=multi.every(d=>expanded.has(d.id));multi.forEach(d=>all?expanded.delete(d.id):expanded.add(d.id));renderList()});
+['backup','restore','reset'].forEach(id=>$(id).addEventListener('click',()=>actions(id)));
+$('mobile-menu').addEventListener('click',()=>{let open=$('mobile-actions').hidden;$('mobile-actions').hidden=!open;$('mobile-menu').setAttribute('aria-expanded',open)});
+window.addEventListener('storage',e=>{if(e.key===key){done.clear();readStored();render();}});
+readStored();updateStorage();render();
+
+</script>
+</body>
+</html>
